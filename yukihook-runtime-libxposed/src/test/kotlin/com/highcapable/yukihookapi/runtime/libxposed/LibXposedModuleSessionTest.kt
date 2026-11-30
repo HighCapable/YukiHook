@@ -27,6 +27,7 @@ import org.junit.Test
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 
 /**
  * Checks retirement against actual concurrent module uses, without mocking Android or native hooks.
@@ -95,6 +96,100 @@ class LibXposedModuleSessionTest {
         session.close()
 
         Assert.assertFalse(session.freeze())
+        session.leave()
+        Assert.assertTrue(session.freeze())
+    }
+
+    @Test
+    fun timedRetirementWaitsForActiveWorkAndKeepsAdmittingCallbacks() {
+        val session: ModuleSessionBridge = LibXposedModuleSession()
+        val started = CountDownLatch(1)
+        val executor = Executors.newSingleThreadExecutor()
+        Assert.assertTrue(session.enter())
+        val retirement = executor.submit<Boolean> {
+            started.countDown()
+            session.freeze(2_000)
+        }
+
+        try {
+            Assert.assertTrue(started.await(5, TimeUnit.SECONDS))
+            Assert.assertThrows(TimeoutException::class.java) { retirement.get(50, TimeUnit.MILLISECONDS) }
+            Assert.assertTrue(session.enter())
+            session.leave()
+            Assert.assertFalse(retirement.isDone)
+            session.leave()
+
+            Assert.assertTrue(retirement.get(5, TimeUnit.SECONDS))
+            Assert.assertFalse(session.enter())
+        } finally {
+            executor.shutdownNow()
+        }
+    }
+
+    @Test
+    fun timedRefusalKeepsNestedUsesAndCallbackAdmissionIntact() {
+        val session: ModuleSessionBridge = LibXposedModuleSession()
+        Assert.assertTrue(session.enter())
+        Assert.assertTrue(session.enter())
+        session.leave()
+        val executor = Executors.newSingleThreadExecutor()
+
+        try {
+            Assert.assertFalse(executor.submit<Boolean> { session.freeze(50) }.get(5, TimeUnit.SECONDS))
+            Assert.assertTrue(session.enter())
+            session.leave()
+            Assert.assertFalse(session.freeze())
+            session.leave()
+            Assert.assertTrue(session.freeze())
+        } finally {
+            executor.shutdownNow()
+        }
+    }
+
+    @Test
+    fun interruptedRetirementPreservesAdmissionAndInterruptStatus() {
+        val session: ModuleSessionBridge = LibXposedModuleSession()
+        val started = CountDownLatch(1)
+        val completed = CountDownLatch(1)
+        var retired = true
+        var interrupted = false
+        Assert.assertTrue(session.enter())
+        val worker = Thread {
+            try {
+                started.countDown()
+                retired = session.freeze(5_000)
+                interrupted = Thread.currentThread().isInterrupted
+            } finally {
+                completed.countDown()
+            }
+        }
+
+        try {
+            worker.start()
+            Assert.assertTrue(started.await(5, TimeUnit.SECONDS))
+            worker.interrupt()
+            Assert.assertTrue(completed.await(5, TimeUnit.SECONDS))
+
+            Assert.assertFalse(retired)
+            Assert.assertTrue(interrupted)
+            Assert.assertTrue(session.enter())
+            session.leave()
+            session.leave()
+            Assert.assertTrue(session.freeze())
+        } finally {
+            worker.interrupt()
+            worker.join(5_000)
+        }
+    }
+
+    @Test
+    fun timedRefusalDoesNotReopenAClosedInstance() {
+        val session: ModuleSessionBridge = LibXposedModuleSession()
+        Assert.assertTrue(session.enter())
+        session.close()
+
+        Assert.assertFalse(session.freeze(50))
+        Assert.assertFalse(session.enter())
         session.leave()
         Assert.assertTrue(session.freeze())
     }

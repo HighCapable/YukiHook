@@ -47,6 +47,9 @@ import java.util.concurrent.TimeoutException
  */
 internal object ModuleLifecycleManager {
 
+    /** Maximum wait for a normal reload to find an idle module instance. */
+    private const val SESSION_IDLE_TIMEOUT_MILLIS = 100L
+
     /** How long a reload operation waits for the host main thread, in seconds. */
     private const val MAIN_THREAD_TIMEOUT_SECONDS = 15L
 
@@ -136,7 +139,10 @@ internal object ModuleLifecycleManager {
         if (lifecycle?.canReloadCallback?.invoke(extras) == false) return false
 
         components.forEach { it.call { onPrepareReload() } }
-        if (!current.freeze()) return false
+
+        // Active callbacks may need the main thread to finish, so never wait for them from that thread.
+        val timeout = if (Looper.myLooper() == Looper.getMainLooper()) 0L else SESSION_IDLE_TIMEOUT_MILLIS
+        if (!current.freeze(timeout)) return false
 
         var disposing = false
         return runCatching {

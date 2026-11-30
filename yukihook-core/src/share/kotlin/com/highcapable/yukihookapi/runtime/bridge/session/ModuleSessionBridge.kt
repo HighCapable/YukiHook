@@ -47,6 +47,16 @@ interface ModuleSessionBridge {
      */
     fun freeze(): Boolean
 
+    /**
+     * Waits for an idle module instance before stopping new uses.
+     *
+     * New uses remain allowed while waiting. A failed wait leaves the admission state unchanged.
+     * Runtimes without timed coordination check immediately.
+     * @param timeoutMillis the maximum time to wait for active uses to finish, zero to check immediately.
+     * @return [Boolean] true if the instance can retire, false if it is busy or the wait is interrupted.
+     */
+    fun freeze(timeoutMillis: Long) = freeze()
+
     /** Reopens a module instance after a refused request, before disposal has started. */
     fun resume()
 
