@@ -9,7 +9,7 @@
         </intent>
     </queries>
 
-    <application xmlns:tools="http://schemas.android.com/tools"
+    <application
         android:name=".application.DemoApplication"
         android:allowBackup="true"
         android:description="@string/module_description"
@@ -24,16 +24,21 @@
             android:name="xposeddescription"
             android:value="@string/module_description" />
 
-        <!-- Set Xposed minimum version. -->
-        <meta-data
-            android:name="xposedminversion"
-            android:value="93"
-            tools:replace="android:value" />
+        <!-- (Optional) Set Xposed minimum version. -->
+        <!-- <meta-data-->
+        <!--     android:name="xposedminversion" -->
+        <!--     android:value="93" -->
+        <!--     tools:replace="android:value" /> -->
 
         <!-- LSPosed scope declaration. -->
         <meta-data
             android:name="xposedscope"
             android:resource="@array/module_scope" />
+
+        <!-- (Optional) Enabled New XSharedPreferences for your module. -->
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
 
         <activity
             android:name=".ui.MainActivity"
