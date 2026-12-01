@@ -13,6 +13,12 @@ YukiHook 提供了 `YukiHookPreferences`，它会根据当前使用的底座模�
 YukiHook 会在使用 [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) 底座构建的模块中使用 `XSharedPreferences` 方案，在使用
 [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) 底座构建的模块中使用 Remote `SharedPreferences` 方案。
 
+::: tip
+
+在 [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) 底座构建的模块中，YukiHook 会在模块自身进程被注入后尝试处理偏好设置文件的权限，但不保证一定成功。
+
+:::
+
 ::: warning
 
 在使用 [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) 底座的模块中，建议监听框架服务的可用状态后使用，详情请参考 [模块状态 → Hook 框架服务状态](./module-status.md#hook-框架服务状态)。
@@ -25,7 +31,7 @@ YukiHook 会在使用 [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.m
 
 在 1.9.0 及以上版本中，请直接使用 [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) 底座构建模块，这是目前最稳定的使用方案。
 
-如果你依然在使用 [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) 底座构建模块，你需要在 `AndroidManifest.xml` 中将模块的 `xposedminversion` 提升至 `93` 并添加 `xposedsharedprefs` 元数据以启用 New XSharedPreferences。
+如果你依然在使用 [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) 底座构建模块，你需要在 `AndroidManifest.xml` 中将模块的 `xposedminversion` 提升至 `93` 或添加 `xposedsharedprefs` 元数据以启用 New XSharedPreferences。
 
 但是在 2.1.0 及以后的版本中这个功能已经被标记弃用，且其从 1.9.0+ 直到现在以来存在的 selinux 兼容问题一直无法解决，所以我们也不再推荐继续使用
 New XSharedPreferences，根据 LSPosed 的官方公告，它会在 2.3.0 版本中被移除。

@@ -13,6 +13,13 @@ This feature heavily depends on the solution provided by the current hook framew
 YukiHook uses the `XSharedPreferences` solution in modules built with the [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) base module, and the remote `SharedPreferences` solution in modules built with the
 [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) base module.
 
+::: tip
+
+In modules built with the [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) base module,
+YukiHook attempts to handle the permissions of the preference files after the module's own process is injected, but success is not guaranteed.
+
+:::
+
 ::: warning
 
 In modules using the [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) base module, it is recommended to observe framework service availability before use.
@@ -29,7 +36,7 @@ It is recommended to explicitly check `isAvailable` to determine whether prefere
 In 1.9.0 and above, please build your module with the [yukihook-runtime-libxposed](../yukihook-runtime-libxposed.md) base module directly, which is currently the most stable solution.
 
 If you are still building your module with the [yukihook-runtime-xposed82](../yukihook-runtime-xposed82.md) base module,
-you need to raise the module's `xposedminversion` to `93` and add the `xposedsharedprefs` metadata in the `AndroidManifest.xml` to enable New XSharedPreferences.
+you need to raise the module's `xposedminversion` to `93` or add the `xposedsharedprefs` metadata in the `AndroidManifest.xml` to enable New XSharedPreferences.
 
 However, this feature has been marked as deprecated since 2.1.0, and its selinux compatibility issues, which have existed since 1.9.0+, have never been solved, so we no longer recommend using
 New XSharedPreferences. According to the official announcement of LSPosed, it will be removed in version 2.3.0.

@@ -187,7 +187,7 @@ override fun onInit() {
 | `debugLog { ... }`                                        | `logging { ... }`       |
 | `isDebug`                                                 | `debug`                 |
 | `isEnableDataChannel`                                     | `dataChannel`           |
-| `isEnableHookSharedPreferences`                           | `hookSharedPreferences` |
+| `isEnableHookSharedPreferences`                           | 已弃用，由底座自动处理  |
 | `isEnableModuleAppResourcesCache`                         | 已弃用，不再有任何作用  |
 | `YLog.Configs.isEnable`、`enabled`、`isAllowPrintingLogs` | `YLog.Config.level`     |
 | `YLog.Configs.isRecord`                                   | `YLog.Config.recording` |
