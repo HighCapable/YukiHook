@@ -25,7 +25,6 @@ package com.highcapable.yukihookapi
 
 import android.app.Application
 import android.content.Context
-import android.content.SharedPreferences
 import androidx.annotation.MainThread
 import androidx.lifecycle.Lifecycle
 import com.highcapable.yukihookapi.annotation.internal.RequiresRuntime
@@ -40,7 +39,6 @@ import com.highcapable.yukihookapi.hook.xposed.application.ModuleApplication
 import com.highcapable.yukihookapi.hook.xposed.bridge.XposedModuleRuntime
 import com.highcapable.yukihookapi.hook.xposed.channel.YukiHookDataChannel
 import com.highcapable.yukihookapi.hook.xposed.file.YukiHookSharedFiles
-import com.highcapable.yukihookapi.hook.xposed.preference.YukiHookPreferences
 import com.highcapable.yukihookapi.hook.xposed.reload.YukiHookModuleReload
 import com.highcapable.yukihookapi.hook.xposed.scope.YukiHookModuleScope
 import com.highcapable.yukihookapi.runtime.YukiHookBridge
@@ -89,21 +87,6 @@ object YukiHook {
         var debug = false
 
         /**
-         * Whether hook support for [SharedPreferences] is enabled.
-         *
-         * Once enabled, module startup forces [SharedPreferences] file permissions to [Context.MODE_WORLD_READABLE] (0664).
-         *
-         * This optional experimental feature is disabled by default.
-         * Use this only to fix file-permission errors that may remain on some systems after enabling the new `XSharedPreferences` in the legacy API.
-         *
-         * Do not enable it when [YukiHookPreferences] already works correctly.
-         *
-         * Requires framework injection into the module's own process.
-         */
-        @RequiresRuntime(YukiHookRuntime.XPOSED_82)
-        var hookSharedPreferences = false
-
-        /**
          * Whether [YukiHookDataChannel] between the current Xposed module and host is enabled.
          *
          * The Xposed module's [Application] must inherit [ModuleApplication].
@@ -129,6 +112,10 @@ object YukiHook {
             set(value) {
                 dataChannel = value
             }
+
+        /** Whether hook support for shared preferences is enabled. */
+        @Deprecated(message = "This property is deprecated and has no effect. Remove it.")
+        var hookSharedPreferences = false
 
         /** Whether caching the current Xposed module resources is enabled. */
         @Deprecated(message = "This property is deprecated and has no effect. Remove it.")

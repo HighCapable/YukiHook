@@ -21,10 +21,13 @@
  */
 package com.highcapable.yukihookapi.runtime.xposed82.entry
 
+import android.util.Log
 import com.highcapable.yukihookapi.hook.xposed.YukiHookXposedModule
 import com.highcapable.yukihookapi.hook.xposed.bridge.caller.YukiHookModuleCaller
 import com.highcapable.yukihookapi.hook.xposed.bridge.event.YukiHookXposed82Event
 import com.highcapable.yukihookapi.runtime.YukiHookBridge
+import com.highcapable.yukihookapi.runtime.xposed82.Xposed82Preferences
+import com.highcapable.yukihookapi.runtime.xposed82.generated.YukiHookProperties
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.IXposedHookZygoteInit
 import de.robv.android.xposed.XposedBridge
@@ -74,6 +77,13 @@ abstract class Xposed82Entry : IXposedHookZygoteInit, IXposedHookLoadPackage {
 
     final override fun handleLoadPackage(param: XC_LoadPackage.LoadPackageParam) {
         if (!initialized) return
+
+        // Install module hooks if the current package is the module itself.
+        if (param.packageName == modulePackageName) runCatching {
+            Xposed82Preferences.installHooks(modulePackageName)
+        }.onFailure {
+            Log.e(YukiHookProperties.PROJECT_YUKIHOOK_RUNTIME_NAME, "Failed to install module preference compatibility hooks", it)
+        }
 
         // Xposed Framework API reports system_server as the android package without `ApplicationInfo`.
         val isSystemServerEntry = param.packageName == FRAMEWORK_PACKAGE_NAME && param.appInfo == null

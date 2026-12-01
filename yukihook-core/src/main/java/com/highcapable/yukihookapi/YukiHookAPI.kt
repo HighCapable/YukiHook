@@ -225,18 +225,8 @@ object YukiHookAPI {
         @Deprecated(message = "This property no longer has any effect.")
         var isEnableHookModuleStatus = true
 
-        @Deprecated(
-            message = "Use YukiHook.Config.hookSharedPreferences instead.",
-            replaceWith = ReplaceWith(
-                "YukiHook.Config.hookSharedPreferences",
-                "com.highcapable.yukihookapi.YukiHook"
-            )
-        )
-        var isEnableHookSharedPreferences
-            get() = YukiHook.Config.hookSharedPreferences
-            set(value) {
-                YukiHook.Config.hookSharedPreferences = value
-            }
+        @Deprecated(message = "This property no longer has any effect.")
+        var isEnableHookSharedPreferences = false
 
         @Deprecated(
             message = "Use YukiHook.Config.dataChannel instead.",

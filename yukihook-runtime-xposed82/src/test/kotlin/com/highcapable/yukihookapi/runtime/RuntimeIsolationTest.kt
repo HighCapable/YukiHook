@@ -81,7 +81,49 @@ class RuntimeIsolationTest {
     }
 
     @Test
-    fun modulePreferencesPropagateReadableAccessFailure() {
+    fun ordinaryModuleDoesNotRetrySecurityFailuresWithoutInjection() {
+        val modes = mutableListOf<Int>()
+        val failure = SecurityException("Storage access denied")
+        val context = object : ContextWrapper(null) {
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                modes += mode
+                throw failure
+            }
+        }
+
+        val bridge = YukiHookBridge.preferences(false)
+        val thrown = Assert.assertThrows(SecurityException::class.java) {
+            bridge.open(context, "test.module", "denied")
+        }
+
+        Assert.assertSame(failure, thrown)
+        @Suppress("DEPRECATION")
+        Assert.assertEquals(listOf(Context.MODE_WORLD_READABLE), modes)
+    }
+
+    @Test
+    fun inactiveModuleDoesNotRetryWorldReadableModeRejection() {
+        val modes = mutableListOf<Int>()
+        val failure = SecurityException("MODE_WORLD_READABLE no longer supported")
+        val context = object : ContextWrapper(null) {
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                modes += mode
+                throw failure
+            }
+        }
+        val bridge = YukiHookBridge.preferences(false)
+
+        val thrown = Assert.assertThrows(SecurityException::class.java) {
+            bridge.open(context, "test.module", "inactive-mode-rejection")
+        }
+
+        Assert.assertSame(failure, thrown)
+        @Suppress("DEPRECATION")
+        Assert.assertEquals(listOf(Context.MODE_WORLD_READABLE), modes)
+    }
+
+    @Test
+    fun modulePreferencesPropagateUnrelatedStorageFailure() {
         val modes = mutableListOf<Int>()
         val context = object : ContextWrapper(null) {
             override fun getPackageName() = "test.module"
