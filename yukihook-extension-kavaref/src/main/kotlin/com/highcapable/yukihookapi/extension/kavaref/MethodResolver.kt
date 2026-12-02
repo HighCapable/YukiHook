@@ -36,12 +36,12 @@ import com.highcapable.yukihookapi.runtime.YukiHookRuntime
  * This action calls the original method without hooks.
  * @see MethodResolver.invoke
  * @receiver [MethodResolver]
- * @return [T] or null.
+ * @return [R] or null.
  */
 @JvmName("invokeOriginalTyped")
 context(param: PackageParam)
-fun <T> MethodResolver<*>.invokeOriginal(vararg args: Any?) =
-    invokeOriginal(*args) as T?
+fun <R> MethodResolver<*>.invokeOriginal(vararg args: Any?) =
+    invokeOriginal(*args) as R?
 
 /**
  * Invokes the method with the given arguments, ignoring any exceptions.
@@ -49,12 +49,12 @@ fun <T> MethodResolver<*>.invokeOriginal(vararg args: Any?) =
  * This action calls the original method without hooks.
  * @see MethodResolver.invokeQuietly
  * @receiver [MethodResolver]
- * @return [T] or null.
+ * @return [R] or null.
  */
 @JvmName("invokeOriginalQuietlyTyped")
 context(param: PackageParam)
-fun <T> MethodResolver<*>.invokeOriginalQuietly(vararg args: Any?) =
-    runCatching { invokeOriginal<T>(*args) }.getOrNull()
+fun <R> MethodResolver<*>.invokeOriginalQuietly(vararg args: Any?) =
+    runCatching { invokeOriginal<R>(*args) }.getOrNull()
 
 /**
  * Invokes the method with the given arguments.
@@ -87,13 +87,13 @@ fun MethodResolver<*>.invokeOriginalQuietly(vararg args: Any?) =
  * An instance must be set using [MethodResolver.of].
  * @see MethodResolver.invoke
  * @receiver [MethodResolver]
- * @return [T] or null.
+ * @return [R] or null.
  */
 @RequiresRuntime(YukiHookRuntime.LIBXPOSED)
 @JvmName("invokeSpecialTyped")
 context(param: PackageParam)
-fun <T> MethodResolver<*>.invokeSpecial(vararg args: Any?) =
-    invokeSpecial(*args) as T?
+fun <R> MethodResolver<*>.invokeSpecial(vararg args: Any?) =
+    invokeSpecial(*args) as R?
 
 /**
  * Invokes this method non-virtually on its instance with the given arguments, ignoring any exceptions.
@@ -102,13 +102,13 @@ fun <T> MethodResolver<*>.invokeSpecial(vararg args: Any?) =
  * An instance must be set using [MethodResolver.of].
  * @see MethodResolver.invokeQuietly
  * @receiver [MethodResolver]
- * @return [T] or null.
+ * @return [R] or null.
  */
 @RequiresRuntime(YukiHookRuntime.LIBXPOSED)
 @JvmName("invokeSpecialQuietlyTyped")
 context(param: PackageParam)
-fun <T> MethodResolver<*>.invokeSpecialQuietly(vararg args: Any?) =
-    runCatching { invokeSpecial<T>(*args) }.getOrNull()
+fun <R> MethodResolver<*>.invokeSpecialQuietly(vararg args: Any?) =
+    runCatching { invokeSpecial<R>(*args) }.getOrNull()
 
 /**
  * Invokes this method non-virtually on its instance with the given arguments.

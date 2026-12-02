@@ -88,12 +88,12 @@ fun <T : Any> ConstructorResolver<T>.createOriginalQuietly(vararg args: Any?) =
  * @receiver [ConstructorResolver]
  * @see ConstructorResolver.create
  * @param subclass the subclass to instantiate.
- * @return [T]
+ * @return [R]
  */
 @RequiresRuntime(YukiHookRuntime.LIBXPOSED)
 context(param: PackageParam)
-fun <T : Any> ConstructorResolver<*>.createSpecial(subclass: Class<T>, vararg args: Any?) =
-    withHandler(HookConstructorHandler.Special(param, subclass)).create(*args) as T
+fun <R : Any> ConstructorResolver<*>.createSpecial(subclass: Class<R>, vararg args: Any?) =
+    withHandler(HookConstructorHandler.Special(param, subclass)).create(*args) as R
 
 /**
  * Creates a [subclass] instance initialized by this parent constructor and the given arguments, ignoring any exceptions.
@@ -103,9 +103,9 @@ fun <T : Any> ConstructorResolver<*>.createSpecial(subclass: Class<T>, vararg ar
  * @receiver [ConstructorResolver]
  * @see ConstructorResolver.createQuietly
  * @param subclass the subclass to instantiate.
- * @return [T] or null.
+ * @return [R] or null.
  */
 @RequiresRuntime(YukiHookRuntime.LIBXPOSED)
 context(param: PackageParam)
-fun <T : Any> ConstructorResolver<*>.createSpecialQuietly(subclass: Class<T>, vararg args: Any?) =
+fun <R : Any> ConstructorResolver<*>.createSpecialQuietly(subclass: Class<R>, vararg args: Any?) =
     runCatching { createSpecial(subclass, *args) }.getOrNull()
