@@ -76,6 +76,7 @@ object YukiHook {
          * Configures [YLog.Config].
          * @param block the configuration block.
          */
+        @JvmSynthetic
         inline fun logging(block: YLog.Config.() -> Unit) = YLog.Config.apply(block).let {}
 
         /**
@@ -284,6 +285,7 @@ object YukiHook {
      * Configures [YukiHook].
      * @param block the configuration block.
      */
+    @JvmSynthetic
     inline fun configure(block: Config.() -> Unit) = Config.apply(block).let {}
 
     /**
@@ -366,6 +368,7 @@ object YukiHook {
 
     /** Configures [YukiHook]. */
     @Deprecated(message = "Use configure instead.", replaceWith = ReplaceWith("configure(block)"))
+    @JvmSynthetic
     inline fun configs(block: Config.() -> Unit) = configure(block)
 
     // endregion

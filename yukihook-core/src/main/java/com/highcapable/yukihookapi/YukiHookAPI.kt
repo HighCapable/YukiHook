@@ -184,6 +184,7 @@ object YukiHookAPI {
                 "com.highcapable.yukihookapi.YukiHook"
             )
         )
+        @JvmSynthetic
         inline fun debugLog(block: YLog.Config.() -> Unit) = YukiHook.Config.logging(block)
 
         @Deprecated(
@@ -246,6 +247,7 @@ object YukiHookAPI {
         message = "Use YukiHook.configure instead.",
         replaceWith = ReplaceWith("YukiHook.configure(block)", "com.highcapable.yukihookapi.YukiHook")
     )
+    @JvmSynthetic
     inline fun configs(block: Configs.() -> Unit) = Configs.apply(block).let {}
 
     @Deprecated(

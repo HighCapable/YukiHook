@@ -57,6 +57,7 @@ import kotlin.reflect.KClass
  * @receiver [YukiHookXposedModule]
  * @param block the configuration block.
  */
+@JvmSynthetic
 inline fun YukiHookXposedModule.configure(block: YukiHook.Config.() -> Unit) = YukiHook.configure(block)
 
 /**
@@ -233,6 +234,7 @@ fun Context.applyModuleTheme(@StyleRes theme: Int, configuration: Configuration?
  */
 @Suppress("DeprecatedCallableAddReplaceWith")
 @Deprecated(message = "Use YukiHookXposedModule.configure instead.")
+@JvmSynthetic
 inline fun IYukiHookXposedInit.configs(block: YukiHookAPI.Configs.() -> Unit) = YukiHookAPI.configs(block)
 
 /**
@@ -260,6 +262,7 @@ fun IYukiHookXposedInit.encase(vararg hookers: YukiBaseHooker) = YukiHook.encase
  */
 @Suppress("DeprecatedCallableAddReplaceWith")
 @Deprecated(message = "This API has no effect. Use the runtime's registerFrameworkEvents in onInit instead.")
+@JvmSynthetic
 inline fun YukiHookXposedModule.events(block: YukiXposedEvent.() -> Unit) = Unit
 
 /**
@@ -269,6 +272,7 @@ inline fun YukiHookXposedModule.events(block: YukiXposedEvent.() -> Unit) = Unit
  */
 @Suppress("DeprecatedCallableAddReplaceWith")
 @Deprecated(message = "This API has no effect. Use the runtime's registerFrameworkEvents in onInit instead.")
+@JvmSynthetic
 inline fun IYukiHookXposedInit.events(block: YukiXposedEvent.() -> Unit) = Unit
 
 /** Creates a [YukiHookPreferences] object. */

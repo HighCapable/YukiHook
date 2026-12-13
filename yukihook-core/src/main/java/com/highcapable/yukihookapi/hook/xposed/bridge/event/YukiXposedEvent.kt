@@ -38,6 +38,7 @@ object YukiXposedEvent {
      */
     @Suppress("DeprecatedCallableAddReplaceWith")
     @Deprecated(message = "This API has no effect. Use the runtime's registerFrameworkEvents in onInit instead.")
+    @JvmSynthetic
     inline fun events(block: YukiXposedEvent.() -> Unit) = Unit
 
     /**

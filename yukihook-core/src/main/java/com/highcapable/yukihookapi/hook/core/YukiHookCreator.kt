@@ -362,6 +362,7 @@ class YukiHookCreator private constructor() {
              * @return [Handle]
              */
             @Deprecated(message = "Use apply instead.", replaceWith = ReplaceWith("apply(block)"))
+            @JvmSynthetic
             inline fun result(block: Handle.() -> Unit) = apply(block)
 
             /**
@@ -373,6 +374,7 @@ class YukiHookCreator private constructor() {
              */
             @Suppress("DeprecatedCallableAddReplaceWith")
             @Deprecated(message = "This API has no effect. Check the condition before registering hooks instead.")
+            @JvmSynthetic
             inline fun by(condition: () -> Boolean) = this
 
             /**

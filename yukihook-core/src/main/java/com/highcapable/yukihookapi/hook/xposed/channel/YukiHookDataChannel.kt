@@ -339,6 +339,7 @@ class YukiHookDataChannel private constructor() {
          * @param block the invocation block.
          * @return [Namespace] this namespace for chaining.
          */
+        @JvmSynthetic
         inline fun with(block: Namespace.() -> Unit) = apply(block)
 
         /**

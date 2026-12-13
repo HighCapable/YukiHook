@@ -287,6 +287,7 @@ class YukiHookPreferences private constructor(private var context: Context? = nu
      * Call [native] first only when writing the host's private storage is intended.
      * @param block the editing block.
      */
+    @JvmSynthetic
     inline fun edit(block: Editor.() -> Unit) = edit().apply(block).apply()
 
     /**
