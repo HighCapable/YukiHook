@@ -65,7 +65,7 @@ internal class PackageRegistration(private val callback: (PackageContext) -> Uni
         // Legacy zygote events always run their callback.
         return context.type == HookEntryType.ZYGOTE || synchronized(loadedEntries) {
             val added = loadedEntries.add(context.id)
-            if (retain) reloadPackages.getOrPut(context.id) { context }
+            if (retain && context.id !in reloadPackages) reloadPackages[context.id] = context
             added
         }
     }

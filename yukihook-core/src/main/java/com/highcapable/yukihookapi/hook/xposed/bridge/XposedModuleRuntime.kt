@@ -336,7 +336,7 @@ internal object XposedModuleRuntime : XposedModuleLifecycle {
         }
 
         runCatching {
-            val callback = {
+            val callback: () -> Unit = {
                 context.declare { packageParamCallback?.invoke(PackageParam(context).apply { YukiHook.sayHello() }) }
             }
             val component = hookRegistration

@@ -154,7 +154,7 @@ abstract class LibXposed102Entry : LibXposedBaseEntry() {
         hasPendingHandoff = true
 
         runCatching {
-            val restored = runCatching {
+            val restored = runCatching<Unit> {
                 attachRuntime(restoring = true)
                 parseProcessName(param)
 
