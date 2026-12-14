@@ -179,7 +179,7 @@ class InternalApiDetector : Detector(), Detector.UastScanner {
                 .filterIsInstance<KtNameReferenceExpression>().firstOrNull { it.parent is KtBlockExpression }
 
             val expression = scope.takeIf { it is UCallExpression || it is UQualifiedReferenceExpression }?.outermostQualifiedReference()
-            val (fixName, fixLocation) = when {
+            val [fixName, fixLocation] = when {
                 objectLiteral != null -> "Delete Object Expression" to context.getLocation(objectLiteral)
                 classLiteral != null -> "Delete Class Literal" to classLiteral.deletionLocation()
                 standaloneReference != null -> "Delete Reference Expression" to context.getLocation(standaloneReference)

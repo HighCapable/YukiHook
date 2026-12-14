@@ -245,7 +245,7 @@ class RuntimeRequirementDetector : Detector(), Detector.UastScanner {
                 (entry.targetApiVersion == null || entry.targetApiVersion >= requirement.apiVersion)
             if (isNewApi && scope.isGuardedByApiVersion(requirement.apiVersion)) return
 
-            val (issue, attribute, declaredVersion) = when {
+            val [issue, attribute, declaredVersion] = when {
                 entry.targetApiVersion != null && entry.targetApiVersion < requirement.apiVersion ->
                     Triple(REQUIRES_YUKIHOOK_RUNTIME_ISSUE, ModuleEntryDetector.TARGET_API_VERSION, entry.targetApiVersion)
                 entry.minApiVersion < requirement.apiVersion ->
@@ -289,7 +289,7 @@ class RuntimeRequirementDetector : Detector(), Detector.UastScanner {
         private fun UElement.isGuardedBy(
             condition: (expression: UExpression, negated: Boolean) -> Boolean,
             subjectCase: (subject: UExpression, case: UExpression) -> Boolean
-        ) = generateSequence(this) { it.uastParent }.zipWithNext().any { (child, parent) ->
+        ) = generateSequence(this) { it.uastParent }.zipWithNext().any { [child, parent] ->
             when (parent) {
                 is UIfExpression -> parent.thenExpression == child && condition(parent.condition, false)
                 is USwitchClauseExpressionWithBody -> parent.body == child && parent.caseValues.isNotEmpty() && run {
@@ -406,7 +406,7 @@ class RuntimeRequirementDetector : Detector(), Detector.UastScanner {
 
             val left = expression.leftOperand
             val right = expression.rightOperand
-            val (version, operator) = when {
+            val [version, operator] = when {
                 left.isExecutorApiVersion() -> right.constantInt() to expression.operator
                 right.isExecutorApiVersion() -> left.constantInt() to when (expression.operator) {
                     UastBinaryOperator.LESS_OR_EQUALS -> UastBinaryOperator.GREATER_OR_EQUALS

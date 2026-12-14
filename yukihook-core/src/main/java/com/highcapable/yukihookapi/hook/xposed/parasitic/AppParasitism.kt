@@ -478,10 +478,10 @@ internal object AppParasitism : ModuleReloadable {
             if (dispatchCreate) onCreate(application)
 
             val lifecycle = this
-            val actionFilters = receiverActions.map { (actions, exported, callback) ->
+            val actionFilters = receiverActions.map { [actions, exported, callback] ->
                 Triple(IntentFilter().apply { actions.forEach { action -> addAction(action) } }, exported, callback)
             }
-            (actionFilters + receiverFilters).forEach { (filter, exported, callback) ->
+            (actionFilters + receiverFilters).forEach { [filter, exported, callback] ->
                 // Workaround: Android 14+ requires one of the export flags
                 // for non-system broadcasts, so RECEIVER_NOT_EXPORTED must be passed explicitly here.
                 val flags = if (exported) null else ContextCompat.RECEIVER_NOT_EXPORTED
@@ -857,7 +857,7 @@ internal object AppParasitism : ModuleReloadable {
         }
 
         var failure: Throwable? = null
-        receivers.forEach { (context, receiver) ->
+        receivers.forEach { [context, receiver] ->
             runCatching { context.unregisterReceiver(receiver) }.onFailure {
                 if (failure == null) failure = it else failure.addSuppressed(it)
             }

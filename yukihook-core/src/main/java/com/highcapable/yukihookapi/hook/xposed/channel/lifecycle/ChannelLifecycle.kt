@@ -126,7 +126,7 @@ internal class ChannelLifecycle(private val isHost: Boolean) : Application.Activ
      */
     fun dispatch(action: String, intent: Intent, senderPackage: String?) {
         var failure: Throwable? = null
-        listeners.forEach { (key, listener) ->
+        listeners.forEach { [key, listener] ->
             runCatching {
                 val activity = listener.activity
                 when {
@@ -150,7 +150,7 @@ internal class ChannelLifecycle(private val isHost: Boolean) : Application.Activ
     fun clear() {
         lastResumedByTask.clear()
         synchronized(listeners) {
-            listeners.forEach { (key, listener) -> remove(key, listener) }
+            listeners.forEach { [key, listener] -> remove(key, listener) }
         }
     }
 
@@ -173,7 +173,7 @@ internal class ChannelLifecycle(private val isHost: Boolean) : Application.Activ
     override fun onActivityDestroyed(activity: Activity) {
         lastResumedByTask.values.removeAll { it === activity }
         synchronized(listeners) {
-            listeners.forEach { (key, listener) -> if (listener.activity === activity) remove(key, listener) }
+            listeners.forEach { [key, listener] -> if (listener.activity === activity) remove(key, listener) }
         }
     }
 }

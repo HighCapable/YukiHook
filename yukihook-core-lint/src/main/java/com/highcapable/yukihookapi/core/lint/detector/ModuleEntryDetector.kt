@@ -189,7 +189,7 @@ class ModuleEntryDetector : Detector(), Detector.UastScanner {
 
             val source = annotation.sourcePsi ?: return null
             val argument = "$attribute = $requiredVersion"
-            val (offset, insertion) = when (source) {
+            val [offset, insertion] = when (source) {
                 is KtAnnotationEntry -> {
                     val arguments = source.valueArgumentList
                     val last = arguments?.arguments?.lastOrNull()

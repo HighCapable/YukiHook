@@ -138,7 +138,7 @@ class MemberHookerDetector : Detector(), Detector.UastScanner {
     ) {
 
         fun conflictsWith(other: CallbackCall) = (callback == Callback.INTERCEPT) != (other.callback == Callback.INTERCEPT) &&
-            branches.none { (condition, branch) -> other.branches[condition]?.let { it != branch } == true }
+            branches.none { [condition, branch] -> other.branches[condition]?.let { it != branch } == true }
     }
 
     override fun getApplicableUastTypes() = listOf(UFile::class.java, UCallExpression::class.java)

@@ -409,7 +409,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
 
     private data class RetentionSite(val branches: Map<PsiElement, PsiElement>) {
 
-        fun canRunWith(other: RetentionSite) = branches.none { (condition, branch) ->
+        fun canRunWith(other: RetentionSite) = branches.none { [condition, branch] ->
             val otherBranch = other.branches[condition]
             otherBranch != null && otherBranch != branch
         }
@@ -446,7 +446,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
             var changed = true
             while (changed) {
                 changed = false
-                edges.forEach { (caller, target, execution) ->
+                edges.forEach { [caller, target, execution] ->
                     val incoming = if (caller == null) setOf(Phase.OUTSIDE) else roots[caller].orEmpty()
                     val phases = execution.phases(incoming)
                     if (phases.isEmpty()) return@forEach
@@ -708,7 +708,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
 
             // Multiple package names cannot be redirected to loadSystem as a whole, the runtime rejects them.
             // A Kotlin vararg followed by the hook block compiles to a plain array parameter, not a Java varargs one.
-            if (mapping.values.any { it.type is PsiArrayType }) return frameworks.forEach { (name, framework) ->
+            if (mapping.values.any { it.type is PsiArrayType }) return frameworks.forEach { [name, framework] ->
                 val argument = name.sourcePsi?.getStrictParentOfType<KtValueArgument>()
                 context.report(
                     issue = SYSTEM_FRAMEWORK_IN_LOAD_APP_PACKAGES_ISSUE,
@@ -959,13 +959,13 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
             val block = generateSequence(node.uastParent) { it.uastParent }.filterIsInstance<UBlockExpression>().firstOrNull() ?: return
             val site = RetentionSite(node.branches())
 
-            if (method.isRetainedValue()) node.retainedKey()?.let { (key, argument) ->
+            if (method.isRetainedValue()) node.retainedKey()?.let { [key, argument] ->
                 contributions.getOrPut(block) { mutableListOf() } +=
                     KeyContribution(argument, LoadGuard(LoadKind.ALWAYS), site, hooker = null, listOf(RetainedKey(key, argument, owner = null)))
             }
 
             val guard = method.loadGuard(node) ?: return
-            node.loadedHookers().forEach { (argument, hooker) ->
+            node.loadedHookers().forEach { [argument, hooker] ->
                 contributions.getOrPut(block) { mutableListOf() } += KeyContribution(argument, guard, site, hooker, hooker.hookerKeys())
             }
         }
@@ -986,8 +986,8 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
                 override fun visitCallExpression(node: UCallExpression): Boolean {
                     val method = node.resolve()
                     if (method != null && node.hasImplicitReceiver()) when {
-                        method.isRetainedValue() -> node.retainedKey()?.let { (key, argument) -> keys += RetainedKey(key, argument, owner) }
-                        method.loadGuard(node)?.kind == LoadKind.ALWAYS -> node.loadedHookers().forEach { (_, hooker) ->
+                        method.isRetainedValue() -> node.retainedKey()?.let { [key, argument] -> keys += RetainedKey(key, argument, owner) }
+                        method.loadGuard(node)?.kind == LoadKind.ALWAYS -> node.loadedHookers().forEach { [_, hooker] ->
                             keys += hooker.hookerKeys(visiting)
                         }
                     }
@@ -1050,7 +1050,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
                         val hookerLoads = sourceHookerLoads.getOrPut(source) {
                             loader.allClasses().filter { it.isHooker() }.map { it.name to it.loadedHookerNames() }
                         }
-                        hookerLoads.filter { (_, loaded) ->
+                        hookerLoads.filter { [_, loaded] ->
                             loaded.any(names::contains)
                         }.mapNotNullTo(found) { it.first }
                     }
@@ -1101,7 +1101,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
         }
 
         private fun reportHookerKeyConflict(conflict: KeyConflict) {
-            val (retained, previous) = conflict
+            val [retained, previous] = conflict
             val usage = when {
                 previous.owner != null -> "by `${previous.owner}` in this package scope"
                 retained.owner != null -> "where this hooker is loaded"

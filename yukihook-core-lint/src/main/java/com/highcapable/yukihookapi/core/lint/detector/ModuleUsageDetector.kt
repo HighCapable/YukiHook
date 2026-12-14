@@ -893,7 +893,7 @@ class ModuleUsageDetector : Detector(), Detector.UastScanner {
     }
 
     private fun KtElement.hasLocalDeclaration(name: String, includeFunctions: Boolean) =
-        generateSequence<PsiElement>(this) { it.parent }.zipWithNext().any { (child, parent) ->
+        generateSequence<PsiElement>(this) { it.parent }.zipWithNext().any { [child, parent] ->
             when (parent) {
                 // A local declaration is only visible after itself, not in its own initializer.
                 is KtBlockExpression -> parent.statements.takeWhile { it != child }.any { statement ->

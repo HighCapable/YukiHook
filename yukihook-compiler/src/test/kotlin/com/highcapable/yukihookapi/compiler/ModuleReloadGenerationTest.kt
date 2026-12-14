@@ -213,7 +213,7 @@ class ModuleReloadGenerationTest {
             when (name) {
                 "getShortName" -> ksName("YukiHookLibXposedEntry")
                 "getAnnotationType" -> typeReference(annotationClass)
-                "getArguments" -> arguments.map { (key, argument) ->
+                "getArguments" -> arguments.map { [key, argument] ->
                     proxy<KSValueArgument> { method, _ ->
                         when (method) {
                             "getName" -> ksName(key)

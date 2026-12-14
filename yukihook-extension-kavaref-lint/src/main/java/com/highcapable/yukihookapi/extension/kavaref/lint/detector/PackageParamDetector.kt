@@ -266,7 +266,7 @@ class PackageParamDetector : Detector(), Detector.UastScanner {
             val starImport = directives.firstOrNull {
                 it.isAllUnder && it.importedFqName?.asString() == KAVAREF_EXTENSION_PACKAGE_NAME
             }
-            val (location, text) = when {
+            val [location, text] = when {
                 explicitImport != null -> context.getLocation(explicitImport) to replacement
                 // The command line fix performer does not add imports, so the new import is written after the star import.
                 starImport != null -> context.getLocation(starImport) to "${starImport.text}\nimport $replacement"

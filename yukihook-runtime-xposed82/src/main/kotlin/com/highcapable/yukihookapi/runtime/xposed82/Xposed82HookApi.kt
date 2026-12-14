@@ -96,7 +96,7 @@ internal object Xposed82HookApi : HookRegistrationBridge {
     }
 
     private fun hookChainMember(member: Member, priority: Int, hooker: ChainHookerBridge): HookerBridge = synchronized(chainHooks) {
-        val (adapter, nativeHook) = chainHooks.getOrPut(member) {
+        val [adapter, nativeHook] = chainHooks.getOrPut(member) {
             val adapter = ChainInvocationAdapter(member) { instance, args ->
                 Xposed82ExecutableInvoker.invokeOriginal(member, instance, args)
             }

@@ -196,7 +196,7 @@ internal class RetainedValuesStore : ModuleReloadable {
 
                     snapshot = Collections.unmodifiableMap(backing)
                     snapshots[current] = snapshot
-                    current.forEach { (key, item) ->
+                    current.forEach { [key, item] ->
                         backing[freezeValue(key, elements?.elementType(0))] =
                             freezeValue(item, elements?.elementType(1))
                     }

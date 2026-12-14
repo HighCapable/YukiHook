@@ -233,7 +233,7 @@ class ChainInvocationAdapterTest {
             }.self to arrayOf<Any?>(0),
             StringBuffer::class.resolve().firstConstructor { emptyParameters() }.self to emptyArray()
         )
-        members.forEach { (member, args) ->
+        members.forEach { [member, args] ->
             var originalCalls = 0
             val adapter = ChainInvocationAdapter(member) { _, _ -> originalCalls++; null }
             adapter.hookMember(0) { chain -> chain.proceed(); "ignored downstream" }

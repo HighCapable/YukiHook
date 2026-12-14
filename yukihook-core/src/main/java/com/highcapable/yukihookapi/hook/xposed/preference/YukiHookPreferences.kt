@@ -348,7 +348,7 @@ class YukiHookPreferences private constructor(private var context: Context? = nu
                             values.clear()
                             clear = false
                         }
-                        changes.forEach { (key, value) ->
+                        changes.forEach { [key, value] ->
                             when {
                                 value == null -> {
                                     if (values.containsKey(key)) {

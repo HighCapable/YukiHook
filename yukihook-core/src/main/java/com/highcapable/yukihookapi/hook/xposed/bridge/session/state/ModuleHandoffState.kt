@@ -70,7 +70,7 @@ internal data class ModuleHandoffState(
 
         override fun encode(state: ModuleHandoffState) = arrayOf(
             SCHEMA_VERSION, state.userState,
-            state.components.map { (id, value) -> ComponentState.encode(ComponentState(id, value)) }.toTypedArray()
+            state.components.map { [id, value] -> ComponentState.encode(ComponentState(id, value)) }.toTypedArray()
         )
     }
 

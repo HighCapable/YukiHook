@@ -359,13 +359,13 @@ internal class LifecycleHookMatcher(private val context: JavaContext, private va
         val function = resolved.symbol.psi as? KtNamedFunction ?: return null
         if (function.containingFile != call.containingFile || resolved.extensionReceiver != null ||
             (!function.isLocal && !function.hasModifier(KtTokens.PRIVATE_KEYWORD))) return null
-        val inputs = resolved.valueArgumentMapping.entries.associate { (expression, parameter) ->
+        val inputs = resolved.valueArgumentMapping.entries.associate { [expression, parameter] ->
             val declaration = parameter.symbol.psi as? KtParameter ?: return null
             declaration to Input(className(expression), methodSet(expression), expression.constant())
         }
 
         // Numeric cursor changes do not change method provenance in a recursive array walk.
-        fun Map<KtParameter, Input>.withoutIndices() = mapValues { (_, input) ->
+        fun Map<KtParameter, Input>.withoutIndices() = mapValues { [_, input] ->
             if (input.constant is Int) input.copy(constant = null) else input
         }
         if (frames.any { it.function == function && it.inputs.withoutIndices() == inputs.withoutIndices() }) return emptyList()
@@ -1021,7 +1021,7 @@ internal class LifecycleHookMatcher(private val context: JavaContext, private va
             val call = (expression as? KtCallExpression)?.function()
             val id = readId(access?.symbol ?: call?.symbol)
             if (source == Source.WRAPPER) {
-                val (value, type) = when (expression) {
+                val [value, type] = when (expression) {
                     is KtBinaryExpressionWithTypeRHS -> expression.left to expression.right
                     is KtIsExpression -> expression.leftHandSide to expression.typeReference
                     else -> return@anyDescendantOfType false

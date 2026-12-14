@@ -348,7 +348,7 @@ internal object ModuleLifecycleManager {
 
                     current.forEach(::checkObject)
                 }
-                is Map<*, *> -> current.forEach { (key, value) ->
+                is Map<*, *> -> current.forEach { [key, value] ->
                     checkObject(key)
                     checkObject(value)
                 }

@@ -180,7 +180,7 @@ internal object Xposed82Preferences {
             check(YukiHookBridge.isAvailable) {
                 "XSharedPreferences requires an attached Xposed host or a module context."
             }
-            val (preferences, storage) = hostPreferences.getOrPut("$packageName/$name") {
+            val [preferences, storage] = hostPreferences.getOrPut("$packageName/$name") {
                 val preferences = XSharedPreferences(packageName, name)
                 preferences to ReadOnlyPreferences(preferences)
             }

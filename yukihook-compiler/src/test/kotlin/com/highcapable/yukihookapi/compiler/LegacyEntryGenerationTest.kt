@@ -54,7 +54,7 @@ class LegacyEntryGenerationTest {
 
     @Test
     fun deprecatedEntryPreservesMetadataAndWarnsAboutBothMigrations() {
-        val (output, warnings) = generate()
+        val [output, warnings] = generate()
 
         Assert.assertEquals("example.module.CompatEntry", output["assets/xposed_init"])
         Assert.assertTrue(output.getValue("example.module.CompatEntry.kt").contains("\"example.application\""))
@@ -72,7 +72,7 @@ class LegacyEntryGenerationTest {
 
     @Test
     fun deprecatedStatusFlagCanDisableSelfHookGeneration() {
-        val (output, _) = generate(generateModuleStatus = false)
+        val [output, _] = generate(generateModuleStatus = false)
 
         Assert.assertEquals("example.module.CompatEntry", output["assets/xposed_init"])
         Assert.assertFalse("com.highcapable.yukihookapi.hook.xposed.bridge.status.YukiHookLegacyModuleStatus_Impl.kt" in output)
@@ -80,7 +80,7 @@ class LegacyEntryGenerationTest {
 
     @Test
     fun annotationCanBeMigratedBeforeTheInterface() {
-        val (output, warnings) = generate(deprecatedAnnotation = false)
+        val [output, warnings] = generate(deprecatedAnnotation = false)
 
         Assert.assertEquals(
             mapOf("assets/xposed_init" to "example.module.CompatEntry"),
@@ -92,7 +92,7 @@ class LegacyEntryGenerationTest {
 
     @Test
     fun interfaceCanBeMigratedBeforeTheAnnotation() {
-        val (output, warnings) = generate(deprecatedInterface = false)
+        val [output, warnings] = generate(deprecatedInterface = false)
 
         Assert.assertEquals("example.module.CompatEntry", output["assets/xposed_init"])
         Assert.assertTrue(warnings.any { "InjectYukiHookWithXposed" in it && "will be removed" in it })
@@ -102,7 +102,7 @@ class LegacyEntryGenerationTest {
     /** Checks nested singleton references in both generated initialization paths. */
     @Test
     fun nestedObjectEntryKeepsItsEnclosingTypeAndDefaultGeneratedName() {
-        val (output, _) = generate(
+        val [output, _] = generate(
             deprecatedAnnotation = false, deprecatedInterface = false,
             nestedEntry = true, entryClassName = ""
         )
@@ -117,7 +117,7 @@ class LegacyEntryGenerationTest {
     /** Checks nested constructor references without changing an explicit framework entry name. */
     @Test
     fun nestedClassEntryKeepsItsEnclosingTypeAndCustomGeneratedName() {
-        val (output, _) = generate(
+        val [output, _] = generate(
             deprecatedAnnotation = false, deprecatedInterface = false,
             nestedEntry = true, entryKind = ClassKind.CLASS
         )
@@ -169,7 +169,7 @@ class LegacyEntryGenerationTest {
         val annotation = proxy<KSAnnotation> { name, _ ->
             when (name) {
                 "getAnnotationType" -> typeReference(annotationClass)
-                "getArguments" -> arguments.map { (key, argument) ->
+                "getArguments" -> arguments.map { [key, argument] ->
                     proxy<KSValueArgument> { method, _ ->
                         when (method) {
                             "getName" -> ksName(key)

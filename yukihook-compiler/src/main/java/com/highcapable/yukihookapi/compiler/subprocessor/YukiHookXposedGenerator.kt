@@ -267,7 +267,7 @@ class YukiHookXposedGenerator(environment: SymbolProcessorEnvironment) : BaseSym
                         "Please verify that it matches the application ID"
                 )
                 null
-            } else parseModulePackageName(resolver).let { (packageName, source) ->
+            } else parseModulePackageName(resolver).let { [packageName, source] ->
                 spec.modulePackageName = packageName
                 source
             }
@@ -293,7 +293,7 @@ class YukiHookXposedGenerator(environment: SymbolProcessorEnvironment) : BaseSym
             Dependencies(aggregating = false, entrySource, it)
         } ?: entryDependencies
 
-        spec.createResources().forEach { (path, content) ->
+        spec.createResources().forEach { [path, content] ->
             codeGenerator.createNewFileByPath(entryDependencies, path, extensionName = "")
                 .bufferedWriter().use { it.write(content) }
         }
@@ -309,7 +309,7 @@ class YukiHookXposedGenerator(environment: SymbolProcessorEnvironment) : BaseSym
      * @param modulePackageDependencies dependencies that also originate from `BuildConfig.java` when available.
      */
     private fun generateCodeFiles(spec: GenerateSpec, entryDependencies: Dependencies, modulePackageDependencies: Dependencies) {
-        spec.createSources(entryDependencies, modulePackageDependencies).forEach { (source, dependencies) ->
+        spec.createSources(entryDependencies, modulePackageDependencies).forEach { [source, dependencies] ->
             source.writeTo(codeGenerator, dependencies)
         }
     }
