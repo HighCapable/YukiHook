@@ -495,9 +495,9 @@ internal class LifecycleHookMatcher(private val context: JavaContext, private va
     private fun conditionKeys(expression: KtExpression, truth: Boolean, isMethod: (KtExpression) -> Boolean): List<MethodKey> {
         val condition = KtPsiUtil.safeDeparenthesize(expression)
         val binary = condition as? KtBinaryExpression
-        if (binary?.operationToken == if (truth) KtTokens.ANDAND else KtTokens.OROR)
+        if (binary != null && binary.operationToken == if (truth) KtTokens.ANDAND else KtTokens.OROR)
             return listOfNotNull(binary.left, binary.right).flatMap { conditionKeys(it, truth, isMethod) }
-        if (binary?.operationToken == if (truth) KtTokens.EQEQ else KtTokens.EXCLEQ) {
+        if (binary != null && binary.operationToken == if (truth) KtTokens.EQEQ else KtTokens.EXCLEQ) {
             val left = binary.left ?: return emptyList()
             val right = binary.right ?: return emptyList()
             return listOfNotNull(methodKey(left, right, isMethod) ?: methodKey(right, left, isMethod))
