@@ -265,7 +265,7 @@ class LegacyEntryGenerationTest {
     }
 
     @Suppress("UNCHECKED_CAST")
-    private inline fun <reified T> proxy(crossinline call: (String, Array<out Any?>) -> Any?) =
+    private inline fun <reified T : Any> proxy(crossinline call: (String, Array<out Any?>) -> Any?) =
         Proxy.newProxyInstance(T::class.java.classLoader, arrayOf(T::class.java)) { self, method, args ->
             when (method.name) {
                 "equals" -> self === args?.firstOrNull()
