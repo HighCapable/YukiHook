@@ -103,7 +103,7 @@ class RetainedValuesStoreTest {
         val current = store()
         current.retain(host, typeOf<Int>(), "count-v1") { 1 }
         Assert.assertThrows(IllegalArgumentException::class.java) {
-            current.retain(replayed, typeOf<Int>(), "count-v1") { 2 }
+            current.retain<Int>(replayed, typeOf<Int>(), "count-v1") { 2 }
         }
     }
 
@@ -113,11 +113,11 @@ class RetainedValuesStoreTest {
         store.retain(host, typeOf<Int>(), "count-v1") { 1 }
 
         val failure = Assert.assertThrows(IllegalArgumentException::class.java) {
-            store.retain(host, typeOf<Int>(), "count-v1") { 2 }
+            store.retain<Int>(host, typeOf<Int>(), "count-v1") { 2 }
         }
         Assert.assertTrue(failure.message!!.contains(host.id))
         Assert.assertThrows(IllegalArgumentException::class.java) {
-            store.retain(host, typeOf<String>(), " ") { "blank" }
+            store.retain<String>(host, typeOf<String>(), " ") { "blank" }
         }
     }
 
@@ -157,7 +157,7 @@ class RetainedValuesStoreTest {
             store.retain(host, typeOf<Any>(), "owned-v1") { ModuleOwned() }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<List<Any>>(), "owned-list-v1") { listOf<Any>(ModuleOwned()) }
+            store.retain<List<Any>>(host, typeOf<List<Any>>(), "owned-list-v1") { listOf<Any>(ModuleOwned()) }
         }
 
         Assert.assertEquals("neutral", store.retain(host, typeOf<Any>(), "owned-v1") { "neutral" })
@@ -205,13 +205,13 @@ class RetainedValuesStoreTest {
     fun arraysAreRejectedAndReleaseTheirKey() {
         val store = store()
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<Array<String>>(), "array-v1") { arrayOf("a") }
+            store.retain<Array<String>>(host, typeOf<Array<String>>(), "array-v1") { arrayOf("a") }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<IntArray>(), "int-array-v1") { intArrayOf(1) }
+            store.retain<IntArray>(host, typeOf<IntArray>(), "int-array-v1") { intArrayOf(1) }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<List<Any>>(), "nested-array-v1") { listOf<Any>(arrayOf("a")) }
+            store.retain<List<Any>>(host, typeOf<List<Any>>(), "nested-array-v1") { listOf<Any>(arrayOf("a")) }
         }
 
         Assert.assertEquals(listOf("a"), store.retain(host, typeOf<List<String>>(), "array-v1") { listOf("a") })
@@ -245,7 +245,7 @@ class RetainedValuesStoreTest {
             store.retain(host, typeOf<ThreadLocal<String>>(), "thread-local-v1") { ThreadLocal<String>() }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<List<Any>>(), "nested-reference-v1") { listOf<Any>(WeakReference("value")) }
+            store.retain<List<Any>>(host, typeOf<List<Any>>(), "nested-reference-v1") { listOf<Any>(WeakReference("value")) }
         }
 
         Assert.assertEquals("value", store.retain(host, typeOf<String>(), "reference-v1") { "value" })
@@ -255,16 +255,16 @@ class RetainedValuesStoreTest {
     fun declaredContainerTypesMustHoldReadOnlySnapshots() {
         val store = store()
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<ArrayList<String>>(), "array-list-v1") { arrayListOf("a") }
+            store.retain<ArrayList<String>>(host, typeOf<ArrayList<String>>(), "array-list-v1") { arrayListOf("a") }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<HashMap<String, Int>>(), "hash-map-v1") { hashMapOf("a" to 1) }
+            store.retain<HashMap<String, Int>>(host, typeOf<HashMap<String, Int>>(), "hash-map-v1") { hashMapOf("a" to 1) }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<List<ArrayList<String>>>(), "nested-list-v1") { listOf(arrayListOf("a")) }
+            store.retain<List<ArrayList<String>>>(host, typeOf<List<ArrayList<String>>>(), "nested-list-v1") { listOf(arrayListOf("a")) }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
-            store.retain(host, typeOf<Map<String, HashSet<String>>>(), "nested-map-v1") { mapOf("a" to hashSetOf("b")) }
+            store.retain<Map<String, HashSet<String>>>(host, typeOf<Map<String, HashSet<String>>>(), "nested-map-v1") { mapOf("a" to hashSetOf("b")) }
         }
     }
 
@@ -275,7 +275,7 @@ class RetainedValuesStoreTest {
         Assert.assertEquals(1, store.retain(host, typeOf<Int>(), "count-v1") { 1 })
         Assert.assertEquals(2, store.retain(host, typeOf<LocalType>(), "local-v1") { 2 })
         Assert.assertThrows(IllegalArgumentException::class.java) {
-            store.retain(host, typeOf<Int>(), "count-v1") { 3 }
+            store.retain<Int>(host, typeOf<Int>(), "count-v1") { 3 }
         }
         Assert.assertThrows(IllegalStateException::class.java) {
             store.retain(host, typeOf<Any>(), "owned-v1") { ModuleOwned() }

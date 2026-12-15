@@ -1110,8 +1110,7 @@ class ModuleRuntimeDetector : Detector(), Detector.UastScanner {
             val location = context.getLocation(retained.element)
             val secondaries = listOf(context.getLocation(previous.element).apply { message = "Previous usage" }) +
                 conflict.loadSites.map { site -> context.getLocation(site).apply { message = "Loaded here" } }
-            secondaries.reduceRight { secondary, next -> secondary.apply { this.secondary = next } }
-            location.secondary = secondaries.first()
+            location.secondary = secondaries.reduceRight { secondary, next -> secondary.apply { this.secondary = next } }
 
             context.report(
                 issue = INVALID_MODULE_RETAINED_VALUE_ISSUE,

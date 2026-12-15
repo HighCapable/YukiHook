@@ -260,7 +260,7 @@ class ModuleReloadGenerationTest {
                 logger = proxy<KSPLogger> { _, _ -> }
             )
         )
-        runCatching { processor.process(resolver) }.onFailure {
+        runCatching<Unit> { processor.process(resolver) }.onFailure {
             Assert.assertTrue("Invalid entry wrote files: ${output.keys}", output.isEmpty())
         }.getOrThrow()
         return output.mapValues { it.value.toString(Charsets.UTF_8.name()) }
