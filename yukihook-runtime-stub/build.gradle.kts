@@ -4,6 +4,9 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+group = gropify.project.groupName
+version = gropify.project.yukihook.bom.version
+
 android {
     namespace = gropify.project.groupName
     compileSdk = gropify.project.android.compileSdk
