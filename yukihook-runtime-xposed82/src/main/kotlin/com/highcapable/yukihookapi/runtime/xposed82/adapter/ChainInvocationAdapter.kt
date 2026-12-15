@@ -96,12 +96,20 @@ internal class ChainInvocationAdapter(
         override fun proceed(args: Array<out Any?>) = proceed(instance, buildList { addAll(args) })
 
         override fun proceedWith(instance: Any): Any? {
-            require(!member.isStatic) { "Cannot change the receiver of a static method." }
+            val member = member
+            require(member !is Method || !member.isStatic) {
+                "Cannot change the receiver of a static method."
+            }
+
             return proceed(instance, args)
         }
 
         override fun proceedWith(instance: Any, args: Array<out Any?>): Any? {
-            require(!member.isStatic) { "Cannot change the receiver of a static method." }
+            val member = member
+            require(member !is Method || !member.isStatic) {
+                "Cannot change the receiver of a static method."
+            }
+
             return proceed(instance, buildList { addAll(args) })
         }
 
