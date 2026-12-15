@@ -43,5 +43,6 @@ dependencies {
     testImplementation(projects.yukihookExtensionKavaref)
     testImplementation(platform(libs.kavaref.bom))
     testImplementation(libs.kavaref.core)
+    testImplementation(libs.kavaref.android)
     testImplementation(libs.kavaref.extension)
 }
