@@ -14,9 +14,31 @@ Time zone of version release date: **UTC+8**
 
 :::
 
-### 1.5.1 | 2026.11.20 &ensp;<Badge type="latest" text="latest" vertical="middle" />
+### 1.5.2 | 2026.12.15 &ensp;<Badge type="latest" text="latest" vertical="middle" />
 
-- Added a YukiHook Agent Skill to guide AI coding assistants through module setup, API usage and migration. See [Agent Skills](https://github.com/HighCapable/YukiHook/blob/1.x/README.md#agent-skills) for details
+#### yukihook-core
+
+- <u>**⚠️ Breaking Change:**</u> Logging now defaults to `YLog.Level.INFO`, so printing `YLog.debug` logs requires setting `YLog.Config.level` to `YLog.Level.DEBUG`
+- <u>**⚠️ Breaking Change:**</u> Log levels must now be configured through `YLog.Config.level` independently of `YukiHook.Config.debug`
+- Deprecated ~~`YLog.Config.enabled`~~ in favor of `YLog.Config.level`, with `YLog.Level.OFF` disabling log output and recording
+- Deprecated ~~`YukiHook.Config.hookSharedPreferences`~~, shared preferences permission compatibility is now handled automatically without setting this property
+- Added sender package and UID verification for the data channel on Android 14 and above, with no identity verification on older systems
+- Fixed `checkVersionMatch` not receiving the module's version response
+- Fixed proxied `Activity` callbacks in `onNewIntent` not receiving the original `Intent`
+- Fixed `AppLifecycle.registerReceiver` callbacks being unable to read `Parcelable` extras
+- Fixed `Constructor.newInstanceSpecial` being unable to create a subclass when called with a non-generic `Constructor`
+- Improved module hot reload from non-main threads by briefly waiting for active callbacks to finish, reducing rejections while the module is busy
+- Fixed old hooks not being cleaned up when module restoration fails during hot reload
+
+#### yukihook-compiler
+
+- Fixed the generated hook entry class name when the entry class is declared inside another class
+
+#### yukihook-runtime-libxposed
+
+- Fixed `isAvailable` for preferences and shared files throwing an exception when the framework service is unavailable
+
+### 1.5.1 | 2026.11.20 &ensp;<Badge type="warning" text="stale" vertical="middle" />
 
 #### yukihook-core
 

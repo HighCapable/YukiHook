@@ -8,9 +8,31 @@
 
 :::
 
-### 1.5.1 | 2026.11.20 &ensp;<Badge type="latest" text="最新" vertical="middle" />
+### 1.5.2 | 2026.12.15 &ensp;<Badge type="latest" text="最新" vertical="middle" />
 
-- 新增 YukiHook Agent Skill，可为 AI 编程助手提供模块配置、API 用法与迁移指引，详情请参考 [Agent Skills](https://github.com/HighCapable/YukiHook/blob/1.x/README-zh-CN.md#agent-skills)
+#### yukihook-core
+
+- <u>**⚠️ 破坏性更新：**</u>日志默认级别改为 `YLog.Level.INFO`，打印 `YLog.debug` 日志需要将 `YLog.Config.level` 设置为 `YLog.Level.DEBUG`
+- <u>**⚠️ 破坏性更新：**</u>`YukiHook.Config.debug` 不再控制日志级别，现在请通过 `YLog.Config.level` 单独设置
+- 弃用了 ~~`YLog.Config.enabled`~~，现在请使用 `YLog.Config.level`，设置为 `YLog.Level.OFF` 可关闭日志输出与记录
+- 弃用了 ~~`YukiHook.Config.hookSharedPreferences`~~，共享偏好设置的文件权限兼容已改为自动处理，无需再设置此属性
+- 数据通道新增 Android 14 及以上系统的发送方包名与 UID 校验，旧系统仍不支持身份校验
+- 修复 `checkVersionMatch` 无法收到模块版本响应的问题
+- 修复代理 `Activity` 的 `onNewIntent` 未收到原始 `Intent` 的问题
+- 修复 `AppLifecycle.registerReceiver` 回调无法读取 `Parcelable` 附加数据的问题
+- 修复 `Constructor.newInstanceSpecial` 使用非泛型 `Constructor` 调用时无法创建子类的问题
+- 改进非主线程发起的模块热重载，短暂等待正在执行的回调结束，减少因模块忙碌而被拒绝的情况
+- 修复热重载恢复模块失败时旧 Hook 未被清理的问题
+
+#### yukihook-compiler
+
+- 修复 Hook 入口类声明在其他类内部时生成的入口类名不正确的问题
+
+#### yukihook-runtime-libxposed
+
+- 修复框架服务不可用时，调用偏好设置与共享文件的 `isAvailable` 可能抛出异常的问题
+
+### 1.5.1 | 2026.11.20 &ensp;<Badge type="warning" text="过旧" vertical="middle" />
 
 #### yukihook-core
 
